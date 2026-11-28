@@ -19,6 +19,11 @@ namespace FlappyBird
             canvas = new FlappyBird.Controls.GameCanvas();
             lblCanvasScore = new System.Windows.Forms.Label();
             lblMessage = new System.Windows.Forms.Label();
+            pnlGameOver = new System.Windows.Forms.Panel();
+            lblGameOverTitle = new System.Windows.Forms.Label();
+            lblGameOverScore = new System.Windows.Forms.Label();
+            lblGameOverBest = new System.Windows.Forms.Label();
+            btnGameOverRestart = new System.Windows.Forms.Button();
             pnlSide = new System.Windows.Forms.Panel();
             lblTitle = new System.Windows.Forms.Label();
             lblSubtitle = new System.Windows.Forms.Label();
@@ -41,6 +46,7 @@ namespace FlappyBird
             //
             // canvas
             //
+            canvas.Controls.Add(pnlGameOver);
             canvas.Controls.Add(lblMessage);
             canvas.Controls.Add(lblCanvasScore);
             canvas.Location = new System.Drawing.Point(0, 0);
@@ -50,12 +56,12 @@ namespace FlappyBird
             //
             // lblCanvasScore
             //
-            lblCanvasScore.BackColor = System.Drawing.Color.Transparent;
-            lblCanvasScore.Font = new System.Drawing.Font("Segoe UI", 36F, System.Drawing.FontStyle.Bold);
+            lblCanvasScore.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            lblCanvasScore.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold);
             lblCanvasScore.ForeColor = System.Drawing.Color.White;
-            lblCanvasScore.Location = new System.Drawing.Point(140, 14);
+            lblCanvasScore.Location = new System.Drawing.Point(185, 14);
             lblCanvasScore.Name = "lblCanvasScore";
-            lblCanvasScore.Size = new System.Drawing.Size(200, 84);
+            lblCanvasScore.Size = new System.Drawing.Size(110, 60);
             lblCanvasScore.Text = "0";
             lblCanvasScore.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             //
@@ -69,6 +75,63 @@ namespace FlappyBird
             lblMessage.Size = new System.Drawing.Size(360, 70);
             lblMessage.Text = "Başlamak için SPACE veya ↑ tuşuna basın";
             lblMessage.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // pnlGameOver
+            //
+            pnlGameOver.BackColor = System.Drawing.Color.White;
+            pnlGameOver.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            pnlGameOver.Controls.Add(btnGameOverRestart);
+            pnlGameOver.Controls.Add(lblGameOverBest);
+            pnlGameOver.Controls.Add(lblGameOverScore);
+            pnlGameOver.Controls.Add(lblGameOverTitle);
+            pnlGameOver.Location = new System.Drawing.Point(80, 160);
+            pnlGameOver.Name = "pnlGameOver";
+            pnlGameOver.Size = new System.Drawing.Size(320, 230);
+            pnlGameOver.Visible = false;
+            //
+            // lblGameOverTitle
+            //
+            lblGameOverTitle.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
+            lblGameOverTitle.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
+            lblGameOverTitle.Location = new System.Drawing.Point(0, 14);
+            lblGameOverTitle.Name = "lblGameOverTitle";
+            lblGameOverTitle.Size = new System.Drawing.Size(318, 50);
+            lblGameOverTitle.Text = "GAME OVER";
+            lblGameOverTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // lblGameOverScore
+            //
+            lblGameOverScore.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            lblGameOverScore.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            lblGameOverScore.Location = new System.Drawing.Point(0, 70);
+            lblGameOverScore.Name = "lblGameOverScore";
+            lblGameOverScore.Size = new System.Drawing.Size(318, 32);
+            lblGameOverScore.Text = "Skor: 0";
+            lblGameOverScore.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // lblGameOverBest
+            //
+            lblGameOverBest.Font = new System.Drawing.Font("Segoe UI", 11F);
+            lblGameOverBest.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            lblGameOverBest.Location = new System.Drawing.Point(0, 104);
+            lblGameOverBest.Name = "lblGameOverBest";
+            lblGameOverBest.Size = new System.Drawing.Size(318, 50);
+            lblGameOverBest.Text = "En yüksek skor: 0";
+            lblGameOverBest.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // btnGameOverRestart
+            //
+            btnGameOverRestart.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            btnGameOverRestart.FlatAppearance.BorderSize = 0;
+            btnGameOverRestart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnGameOverRestart.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            btnGameOverRestart.ForeColor = System.Drawing.Color.White;
+            btnGameOverRestart.Location = new System.Drawing.Point(60, 166);
+            btnGameOverRestart.Name = "btnGameOverRestart";
+            btnGameOverRestart.Size = new System.Drawing.Size(200, 40);
+            btnGameOverRestart.TabStop = false;
+            btnGameOverRestart.Text = "Yeniden Başlat (R)";
+            btnGameOverRestart.UseVisualStyleBackColor = false;
             //
             // pnlSide
             //
@@ -261,6 +324,11 @@ namespace FlappyBird
         private FlappyBird.Controls.GameCanvas canvas;
         private System.Windows.Forms.Label lblCanvasScore;
         private System.Windows.Forms.Label lblMessage;
+        private System.Windows.Forms.Panel pnlGameOver;
+        private System.Windows.Forms.Label lblGameOverTitle;
+        private System.Windows.Forms.Label lblGameOverScore;
+        private System.Windows.Forms.Label lblGameOverBest;
+        private System.Windows.Forms.Button btnGameOverRestart;
         private System.Windows.Forms.Panel pnlSide;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Label lblSubtitle;

@@ -89,6 +89,34 @@ namespace FlappyBird.Core
             }
         }
 
+        /// <summary>Kuş bir engele veya zemine çarptı mı?</summary>
+        public bool CheckCollision()
+        {
+            var bounds = Bird.HitBox;
+            if (Ground.CollidesWith(bounds))
+                return true;
+
+            // POLİMORFİZM: engeller ve zemin ICollidable üzerinden aynı şekilde sorgulanır
+            foreach (ICollidable obstacle in pipes)
+            {
+                if (obstacle.CollidesWith(bounds))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>Bu karede kuşun geçtiği engel sayısı (her engel yalnızca bir kez sayılır).</summary>
+        public int CountPassedObstacles()
+        {
+            int passed = 0;
+            foreach (PipePair pipe in pipes)
+            {
+                if (pipe.TryPass(Bird.HitBox.Left))
+                    passed++;
+            }
+            return passed;
+        }
+
         private float StartX(int index) => GameSettings.AreaWidth + 80 + index * PipeSpacing;
 
         /// <summary>
@@ -101,8 +129,8 @@ namespace FlappyBird.Core
             int max = GameSettings.PlayAreaBottom - GameSettings.PipeMargin - GapSize / 2;
             if (previous != null)
             {
-                min = Math.Max(min, previous.GapCenterY - 150);
-                max = Math.Min(max, previous.GapCenterY + 150);
+                min = Math.Max(min, previous.GapCenterY - 120);
+                max = Math.Min(max, previous.GapCenterY + 120);
             }
             return random.Next(min, max + 1);
         }

@@ -85,6 +85,15 @@ namespace FlappyBird.Entities
             MoveTo(GameSettings.BirdX, (int)y);
         }
 
+        /// <summary>Zemine çarpan kuşu zeminin hemen üstüne yerleştirir (zeminin içine girmiş görünmesin).</summary>
+        public void LandOnGround()
+        {
+            VelocityY = 0;
+            y = GameSettings.PlayAreaBottom - Height;
+            MoveTo(GameSettings.BirdX, (int)y);
+            ((PictureBox)View).Image = imageFalling;
+        }
+
         /// <summary>Kuş zemine değdi mi?</summary>
         public bool IsOnGround => HitBox.Bottom >= GameSettings.PlayAreaBottom;
 
