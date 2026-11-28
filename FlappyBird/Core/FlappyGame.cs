@@ -52,6 +52,14 @@ namespace FlappyBird.Core
         /// <summary>Art arda gelen iki engel arasındaki yatay mesafe.</summary>
         public int PipeSpacing { get; set; } = 220;
 
+        /// <summary>Zorluk seviyesinin boşluk, mesafe ve başlangıç hızı değerlerini uygular.</summary>
+        public void ApplyDifficulty(Difficulty difficulty)
+        {
+            GapSize = difficulty.GapSize;
+            PipeSpacing = difficulty.PipeSpacing;
+            Speed = difficulty.StartSpeed;
+        }
+
         /// <summary>Kuş, engeller ve zemin başlangıç durumuna döner.</summary>
         public void ResetWorld()
         {

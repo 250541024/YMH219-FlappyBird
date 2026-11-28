@@ -2,6 +2,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 using FlappyBird.Core;
+using FlappyBird.Services;
 
 namespace FlappyBird
 {
@@ -20,7 +21,12 @@ namespace FlappyBird
 
         private readonly FlappyGame game;
         private readonly GameSession session = new GameSession();
+        private readonly HighScoreStore highScores = new HighScoreStore(HighScoreStore.DefaultPath);
+        private string startupWarning;
         private int frame;
+
+        // Seviye atlanınca "SEVİYE 2" yazısı bu kadar kare ekranda kalır
+        private int levelMessageFrames;
 
         // Tuş basılı tutulduğunda Windows KeyDown'ı tekrar tekrar gönderir.
         // Kuşun her basışta yalnızca bir kez zıplaması için tuşun bırakılması (KeyUp) beklenir.
@@ -36,6 +42,7 @@ namespace FlappyBird
             pnlGameOver.BringToFront();
 
             session.ScoreChanged += Session_ScoreChanged;
+            session.LevelChanged += Session_LevelChanged;
             session.StateChanged += Session_StateChanged;
 
             KeyPreview = true; // Klavye olayları önce forma gelsin (hangi kontrol odakta olursa olsun)
@@ -48,16 +55,25 @@ namespace FlappyBird
             btnGameOverRestart.Click += BtnRestart_Click;
             btnPause.Click += BtnPause_Click;
 
+            foreach (Difficulty difficulty in Difficulty.All)
+                cmbDifficulty.Items.Add(difficulty);
+            cmbDifficulty.SelectedItem = Difficulty.Normal;
+            cmbDifficulty.SelectedIndexChanged += CmbDifficulty_SelectedIndexChanged;
+
+            LoadHighScores();
+
             gameTimer.Interval = GameSettings.TimerInterval;
             gameTimer.Tick += GameTimer_Tick;
 
-            StartNewGame();
+            StartNewGame(Difficulty.Normal);
             gameTimer.Start();
         }
 
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
+            if (startupWarning != null)
+                MessageBox.Show(this, startupWarning, "En yüksek skor", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             canvas.Focus();
         }
 
@@ -80,6 +96,9 @@ namespace FlappyBird
                     game.Bird.Update();
                     game.UpdateObstacles();
 
+                    if (levelMessageFrames > 0 && --levelMessageFrames == 0)
+                        lblMessage.Visible = false;
+
                     for (int i = game.CountPassedObstacles(); i > 0; i--)
                         session.AddPoint();
 
@@ -95,12 +114,41 @@ namespace FlappyBird
         }
 
         /// <summary>Yeni oyun: dünya ve skor sıfırlanır, oyun ilk tuşu bekler.</summary>
-        private void StartNewGame()
+        private void StartNewGame(Difficulty difficulty)
         {
-            game.Speed = session.Speed;
+            levelMessageFrames = 0;
+            game.ApplyDifficulty(difficulty);
             game.ResetWorld();
-            session.Reset();
+            session.Reset(difficulty, highScores.Get(difficulty.Name));
             canvas.Focus();
+        }
+
+        /// <summary>Kayıtlı en yüksek skorları okur. Okunamazsa oyun 0 ile devam eder ve kullanıcı uyarılır.</summary>
+        private void LoadHighScores()
+        {
+            try
+            {
+                highScores.Load();
+                if (highScores.SkippedLines > 0)
+                    startupWarning = "En yüksek skor dosyasındaki " + highScores.SkippedLines +
+                                     " satır okunamadı ve atlandı:\n" + highScores.FilePath;
+            }
+            catch (HighScoreException ex)
+            {
+                startupWarning = ex.Message + "\n\nEn yüksek skorlar 0 olarak başlatıldı.";
+            }
+        }
+
+        private void SaveHighScore()
+        {
+            try
+            {
+                highScores.Save(session.Difficulty.Name, session.Score);
+            }
+            catch (HighScoreException ex)
+            {
+                MessageBox.Show(this, ex.Message, "En yüksek skor", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         // ---------------------------------------------------------------
@@ -112,7 +160,19 @@ namespace FlappyBird
             lblCanvasScore.Text = session.Score.ToString();
             lblScore.Text = "Skor: " + session.Score;
             lblHighScore.Text = "En yüksek skor: " + session.HighScore;
+        }
+
+        private void Session_LevelChanged(object sender, EventArgs e)
+        {
+            game.Speed = session.Speed; // Seviye atlayınca engeller hızlanır
+            lblLevel.Text = "Seviye: " + session.Level + "  (" + session.Difficulty.Name + ")";
             lblSpeed.Text = "Hız: " + session.Speed.ToString("0.0") + " px/kare";
+
+            if (session.Level > 1)
+            {
+                ShowMessage("SEVİYE " + session.Level + "!  Hız arttı");
+                levelMessageFrames = 60; // ≈ 1,2 saniye
+            }
         }
 
         private void Session_StateChanged(object sender, EventArgs e)
@@ -134,6 +194,8 @@ namespace FlappyBird
                     break;
                 case GameState.GameOver:
                     SetStateLabel("OYUN BİTTİ", GameOverColor);
+                    lblMessage.Visible = false;
+                    if (session.IsNewRecord) SaveHighScore();
                     ShowGameOver();
                     break;
             }
@@ -172,14 +234,34 @@ namespace FlappyBird
         //  Düğmeler
         // ---------------------------------------------------------------
 
+        /// <summary>Yeni Oyun: zorluk listesinde seçili seviye ile yeni bir oyun başlatır.</summary>
         private void BtnNewGame_Click(object sender, EventArgs e)
         {
-            StartNewGame();
+            StartNewGame(SelectedDifficulty);
         }
 
+        /// <summary>Yeniden Başlat: aynı zorluk seviyesiyle oyunu baştan başlatır.</summary>
         private void BtnRestart_Click(object sender, EventArgs e)
         {
-            StartNewGame();
+            StartNewGame(session.Difficulty);
+        }
+
+        private Difficulty SelectedDifficulty => cmbDifficulty.SelectedItem as Difficulty ?? Difficulty.Normal;
+
+        /// <summary>
+        /// Oyun oynanmıyorsa seçilen zorluk hemen uygulanır. Oyun sürerken değiştirilirse
+        /// oyun bozulmaz; yeni zorluk "Yeni Oyun" ile başlayan oyunda geçerli olur.
+        /// </summary>
+        private void CmbDifficulty_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (session.State == GameState.Ready || session.State == GameState.GameOver)
+                StartNewGame(SelectedDifficulty);
+            else
+            {
+                ShowMessage("Zorluk " + SelectedDifficulty.Name + " yeni oyunda geçerli olacak (N)");
+                levelMessageFrames = 90; // Yazı oyun sürerken bir süre sonra kaybolur
+            }
+            canvas.Focus();
         }
 
         private void BtnPause_Click(object sender, EventArgs e)
@@ -218,8 +300,10 @@ namespace FlappyBird
                     session.TogglePause();
                     break;
                 case Keys.R:
+                    StartNewGame(session.Difficulty);
+                    break;
                 case Keys.N:
-                    StartNewGame();
+                    StartNewGame(SelectedDifficulty);
                     break;
                 default:
                     return;
