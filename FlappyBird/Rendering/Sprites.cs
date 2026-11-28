@@ -9,6 +9,22 @@ namespace FlappyBird.Rendering
     /// </summary>
     public static class Sprites
     {
+        /// <summary>Üç daireden oluşan basit bir bulut.</summary>
+        public static Bitmap CreateCloud(int width, int height)
+        {
+            var bmp = new Bitmap(width, height);
+            using (Graphics g = Graphics.FromImage(bmp))
+            using (var brush = new SolidBrush(Color.FromArgb(235, 255, 255, 255)))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.Clear(Color.Transparent);
+                g.FillEllipse(brush, 0, height * 0.35f, width * 0.45f, height * 0.6f);
+                g.FillEllipse(brush, width * 0.22f, 0, width * 0.5f, height * 0.9f);
+                g.FillEllipse(brush, width * 0.5f, height * 0.3f, width * 0.48f, height * 0.65f);
+            }
+            return bmp;
+        }
+
         public static Bitmap CreateBird(int width, int height, float tiltDegrees, bool wingUp)
         {
             var bmp = new Bitmap(width, height);

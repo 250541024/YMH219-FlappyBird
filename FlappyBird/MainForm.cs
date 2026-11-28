@@ -12,7 +12,7 @@ namespace FlappyBird
     /// </summary>
     public partial class MainForm : Form
     {
-        private readonly Bird bird;
+        private readonly FlappyGame game;
         private bool started;
         private int frame;
 
@@ -24,8 +24,9 @@ namespace FlappyBird
         {
             InitializeComponent();
 
-            bird = new Bird(new PictureBox());
-            canvas.Controls.Add(bird.View);
+            game = new FlappyGame(canvas);
+            lblCanvasScore.BringToFront(); // Yazılar oyun nesnelerinin önünde kalsın
+            lblMessage.BringToFront();
 
             KeyPreview = true; // Klavye olayları önce forma gelsin (hangi kontrol odakta olursa olsun)
             KeyDown += MainForm_KeyDown;
@@ -49,19 +50,21 @@ namespace FlappyBird
         private void GameTimer_Tick(object sender, EventArgs e)
         {
             frame++;
+            game.UpdateScenery();
             if (!started)
             {
-                bird.Hover(frame);
+                game.Bird.Hover(frame);
                 return;
             }
 
-            bird.Update();
+            game.Bird.Update();
+            game.UpdateObstacles();
 
             // Zemine inen kuş başa döner (çarpışma ve Game Over sonraki aşamada)
-            if (bird.IsOnGround)
+            if (game.Bird.IsOnGround)
             {
                 started = false;
-                bird.Reset();
+                game.ResetWorld();
             }
         }
 
@@ -87,7 +90,7 @@ namespace FlappyBird
                 {
                     flapKeyHeld = true;
                     started = true;
-                    bird.Flap();
+                    game.Bird.Flap();
                 }
                 e.Handled = true;
                 e.SuppressKeyPress = true;
@@ -103,7 +106,7 @@ namespace FlappyBird
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             gameTimer.Stop();
-            bird.Dispose();
+            game.Dispose();
             base.OnFormClosed(e);
         }
     }
