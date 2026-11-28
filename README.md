@@ -166,4 +166,3 @@ Control                             Panel
 - Hareket kare başına sabit piksel olarak hesaplanır. Bilgisayar çok yavaşlarsa oyun da yavaşlar.
 - Çarpışma dikdörtgenlerle hesaplanır. Kuşun çarpışma alanı resimden biraz küçük tutularak bu durum dengelenmiştir.
 - Ses efekti yok. Föydeki "ses efekti veya farklı zorluk seviyeleri" maddesi zorluk seviyeleriyle karşılanmıştır.
-- **Geçmiş:** Depodaki ilk sürüm (Eylül 2026) ödev verilmeden önce yazılmıştı. Bu sürüm her şeyi tek bir yüzeye GDI+ ile çiziyordu. 28.11.2026'da föydeki isterlere göre (görsel bileşenlerin hareketi, `KeyDown/KeyUp/PreviewKeyDown`, Yeni Oyun / Yeniden Başlat düğmeleri, `GameSession` ile durum yönetimi) aşamalı commit'lerle yeniden yazıldı. Eski sürüm Git geçmişinde duruyor.
