@@ -96,7 +96,7 @@ Visual Studio ile çalıştırmak için `FlappyBird.sln` dosyasını açıp **F5
 
 ### Ek olarak
 
-- **Duraklatma (P):** duraklatılınca hiçbir şey hareket etmez. Durum paneli turuncu "DURAKLATILDI" gösterir.
+- **Duraklatma (P):** duraklatılınca hiçbir şey hareket etmez. Durum paneli turuncu "DURAKLATILDI" gösterir. Oyun sürerken başka bir pencereye geçilirse oyun kendiliğinden duraklar.
 - **Durum göstergesi:** HAZIR (gri), OYUNDA (yeşil), DURAKLATILDI (turuncu), OYUN BİTTİ (kırmızı).
 - **Adil engel yerleşimi:** art arda gelen iki engelin boşlukları arasında en fazla 120 piksel fark olur. Böylece kuşun yetişemeyeceği bir yükseklik farkı çıkmaz.
 - Kuşun çarpışma alanı resmin kenarlarındaki boşlukları saymaz. Kuş yükselirken yukarı, düşerken aşağı bakar.

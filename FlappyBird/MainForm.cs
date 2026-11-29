@@ -77,6 +77,18 @@ namespace FlappyBird
             canvas.Focus();
         }
 
+        /// <summary>
+        /// Pencere odağı kaybedince (başka pencereye geçilince) oyun kendiliğinden duraklar;
+        /// böylece kuş oyuncu bakmıyorken düşüp yanmaz. Devam etmek için P tuşu yeterlidir.
+        /// </summary>
+        protected override void OnDeactivate(EventArgs e)
+        {
+            base.OnDeactivate(e);
+            flapKeyHeld = false; // Tuş başka pencerede bırakılırsa KeyUp bu forma gelmez
+            if (session.State == GameState.Playing)
+                session.TogglePause();
+        }
+
         // ---------------------------------------------------------------
         //  Oyun döngüsü
         // ---------------------------------------------------------------
