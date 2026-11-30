@@ -55,7 +55,7 @@ Visual Studio ile çalıştırmak için `FlappyBird.sln` dosyasını açıp **F5
 | Tuş / Düğme | İşlev |
 |---|---|
 | SPACE veya ↑ | Zıpla (Hazır ekranında oyunu başlatır) |
-| P / **Duraklat** | Duraklat / devam et |
+| P / Esc / **Duraklat** | Duraklat / devam et |
 | N / **Yeni Oyun** | Zorluk listesinde seçili seviye ile yeni oyun |
 | R / **Yeniden Başlat** | Aynı zorlukla oyunu baştan başlat (Game Over panelinde de var) |
 | **Zorluk** listesi | Kolay / Normal / Zor |

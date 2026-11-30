@@ -296,7 +296,7 @@ namespace FlappyBird
             lblHelp.Location = new System.Drawing.Point(20, 520);
             lblHelp.Name = "lblHelp";
             lblHelp.Size = new System.Drawing.Size(240, 70);
-            lblHelp.Text = "SPACE / ↑ : zıpla\r\nP : duraklat / devam et\r\nN : yeni oyun   R : yeniden başlat";
+            lblHelp.Text = "SPACE / ↑ : zıpla\r\nP / Esc : duraklat / devam et\r\nN : yeni oyun   R : yeniden başlat";
             //
             // gameTimer
             //

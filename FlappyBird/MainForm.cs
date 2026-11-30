@@ -202,7 +202,7 @@ namespace FlappyBird
                     break;
                 case GameState.Paused:
                     SetStateLabel("DURAKLATILDI", PausedColor);
-                    ShowMessage("Duraklatıldı\nDevam etmek için P tuşuna basın");
+                    ShowMessage("Duraklatıldı\nDevam etmek için P veya Esc tuşuna basın");
                     break;
                 case GameState.GameOver:
                     SetStateLabel("OYUN BİTTİ", GameOverColor);
@@ -309,6 +309,7 @@ namespace FlappyBird
                     }
                     break;
                 case Keys.P:
+                case Keys.Escape: // Oyunlarda alışılmış duraklatma tuşu
                     session.TogglePause();
                     break;
                 case Keys.R:
